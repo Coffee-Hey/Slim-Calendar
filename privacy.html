@@ -279,8 +279,8 @@
       </div>
       <h1 class="content-zh">Slim Calendar 隐私政策</h1>
       <h1 class="content-en">Slim Calendar Privacy Policy</h1>
-      <p class="meta content-zh">最近更新日期：2026 年 11 月 25 日 | 生效日期：2026 年 11 月 25 日</p>
-      <p class="meta content-en">Last Updated: November 25, 2026 | Effective Date: November 25, 2026</p>
+      <p class="meta content-zh">最近更新日期：2026 年 11 月 30 日 | 生效日期：2026 年 11 月 30 日</p>
+      <p class="meta content-en">Last Updated: November 30, 2026 | Effective Date: November 30, 2026</p>
     </header>
 
     <!-- Highlights Banner -->
@@ -325,7 +325,7 @@
             <li><strong>日历权限（NSCalendarsFullAccessUsageDescription）</strong>：用于读取您在系统日历中已有的日程并在应用及桌面小组件中清晰展示，同时支持您在主动操作时创建、修改或删除日程。</li>
             <li><strong>提醒事项权限（NSRemindersFullAccessUsageDescription）</strong>：用于读取并显示您的待办事项清单，并在您勾选完成或新建待办时同步写回系统提醒事项。</li>
             <li><strong>通知权限</strong>：经您允许后，用于在设备上安排日程与待办的本地通知，不使用远程推送服务。通知开关、提示音可在「设置 → 通知与权限」中调整，也可在系统设置中撤销授权。</li>
-            <li><strong>系统联系人选择器（仅单次挑选）</strong>：仅当您在“忙闲共享权限”中主动点击从通讯录挑选受邀邮箱时，通过系统级 <code>CNContactPickerViewController</code> 由您点选单条联系人邮箱；应用不申请通讯录完整读取权限，也不会上传或存储您的通讯录。</li>
+            <li><strong>系统联系人选择器（仅单次挑选）</strong>：仅当您在“忙闲共享权限”或“新建/编辑 Google 日程 → 邀请参与者”中主动点击从通讯录挑选邮箱时，通过系统级 <code>CNContactPickerViewController</code> 由您点选单条联系人邮箱；应用不申请通讯录完整读取权限，也不会上传或存储您的通讯录。</li>
           </ul>
           <p>您随时可以在应用内「设置 → 日历账户 / 通知与权限」中关闭系统日历、系统提醒事项、通知或网络连接开关，也可在 iOS 设备的“设置 → App → Slim Calendar”中撤销任何权限。权限关闭后，应用仍保证离线基础浏览可用。</p>
         </div>
@@ -361,11 +361,11 @@
                 <li><code>https://www.googleapis.com/auth/calendar.events</code>：读取、创建、编辑及删除您的 Google 日历日程（含重复规则、会议链接、RSVP 回复及日程附件链接）。</li>
                 <li><code>https://www.googleapis.com/auth/calendar.calendarlist</code>：读取您的日历列表，并同步日历名称与配色设置。</li>
                 <li><code>https://www.googleapis.com/auth/calendar.calendars</code>：仅在您主动操作时，创建、重命名或删除您名下的 Google 辅助日历。</li>
-                <li><code>https://www.googleapis.com/auth/calendar.acls</code>：仅在您打开“忙闲共享权限”时，读取或更新 Google 主日历的访问控制列表。</li>
-                <li><code>https://www.googleapis.com/auth/drive.file</code>：仅在您主动为 Google 日程添加本地附件时，在您的 Google 云端硬盘中创建或使用专属的 <code>Slim Calendar Attachments</code> 文件夹，将您选中的文件直传至云端并将链接关联至日程，随后清理本机临时副本；应用<strong>无权读取、列举或访问</strong>您 Google 云端硬盘中的其他任何文件。</li>
+                <li><code>https://www.googleapis.com/auth/calendar.acls</code>：仅在您打开“忙闲共享权限”时，读取或更新您所选且拥有管理权限（所有者）的 Google 日历（主日历或辅助日历）的访问控制列表。</li>
+                <li><code>https://www.googleapis.com/auth/drive.file</code>：仅在您主动为 Google 日程添加本地附件时，在您的 Google 云端硬盘中创建或使用专属的 <code>Slim Calendar Attachments</code> 文件夹，将您选中的文件直传至该专属目录并将链接关联至日程，待日程写入确认后再清理本机临时副本（若目录获取或上传失败，将保留本机附件并提示您处理，绝不会上传至云端硬盘根目录）；应用<strong>无权读取、列举或访问</strong>您 Google 云端硬盘中的其他任何文件。</li>
               </ul>
             </li>
-            <li><strong>忙碌占位与忙闲共享</strong>：您可按需开启“系统日历忙碌占位”功能；占位日程以私密（<code>private</code>）+ 忙碌（<code>opaque</code>）时间块写入 Google 主日历，标题默认为“忙碌”，不含原始日程详情或备注。忙闲共享仅写入您确认添加的联系人邮箱或主动开启的公开忙闲策略。</li>
+            <li><strong>忙碌占位、忙闲共享与 Google Meet 交接</strong>：您可按需开启“系统日历忙碌占位”功能，并指定写入的目标 Google 日历（主日历或任意可写辅助日历）；占位日程以私密（<code>private</code>）+ 忙碌（<code>opaque</code>）时间块写入，标题默认为“忙碌”，不含原始日程详情或备注；切换目标日历时会自动清理旧目标日历中的占位日程。忙闲共享仅按您确认的指定收件人列表（可选通过 Google 发送邮件通知）或公开忙闲策略更新所选日历权限；取消“对所有人公开”将撤销对应公开规则。点击日程中的 Google Meet 按钮时，应用仅将官方 <code>meet.google.com</code> 会议链接交由系统打开（若系统无法直接打开，将提示并支持复制链接）。</li>
             <li><strong>符合 Google API 用户数据政策（含 Limited Use 限制使用要求）</strong>：Slim Calendar 对通过 Google API 获取的信息之使用与传输，严格遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>（包括 Limited Use 限制使用要求）：
               <ul>
                 <li>所获取的数据仅用于在 Slim Calendar 应用及小组件中向您本人展示、创建、编辑与同步个人日程、日历配置及日程附件；</li>
@@ -413,7 +413,7 @@
             <li><strong>Calendar Full Access (NSCalendarsFullAccessUsageDescription)</strong>: Used to read your existing events from Apple Calendar, display them in the month view and Home Screen widgets, and allow you to create, edit, or delete events upon your explicit action.</li>
             <li><strong>Reminders Full Access (NSRemindersFullAccessUsageDescription)</strong>: Used to display your to-do items and update reminder status when you check off or create reminders.</li>
             <li><strong>Notifications</strong>: With your permission, the app schedules local event and reminder notifications on your device. It does not use remote push notifications. You can change notification and sound preferences in Settings → Notifications & Permissions or revoke permission in iOS Settings.</li>
-            <li><strong>System Contact Picker (One-Tap Selection Only)</strong>: Only when you tap to pick a recipient email in Free/Busy Sharing, the app presents Apple's system <code>CNContactPickerViewController</code> so you can choose a single contact email. Slim Calendar does not request full Contacts access and never uploads or stores your address book.</li>
+            <li><strong>System Contact Picker (One-Tap Selection Only)</strong>: Only when you tap to pick a recipient email in Free/Busy Sharing or when adding an attendee in the Google Calendar event editor, the app presents Apple's system <code>CNContactPickerViewController</code> so you can choose a single contact email. Slim Calendar does not request full Contacts access and never uploads or stores your address book.</li>
           </ul>
           <p>You can toggle off System Calendars, System Reminders, Notifications, or Network Access inside Settings → Calendar Accounts / Notifications & Permissions, or revoke permissions via iOS "Settings → Apps → Slim Calendar" at any time.</p>
         </div>
@@ -448,11 +448,11 @@
                 <li><code>https://www.googleapis.com/auth/calendar.events</code>: Read, create, edit, and delete your Google Calendar events (including recurrence, meeting links, RSVP status, and event attachment links).</li>
                 <li><code>https://www.googleapis.com/auth/calendar.calendarlist</code>: Read your calendar list and sync calendar names and color overrides.</li>
                 <li><code>https://www.googleapis.com/auth/calendar.calendars</code>: Create, rename, or delete user-owned secondary Google calendars only upon your explicit action.</li>
-                <li><code>https://www.googleapis.com/auth/calendar.acls</code>: Read and update primary calendar free/busy sharing rules only when you open Free/Busy Sharing.</li>
-                <li><code>https://www.googleapis.com/auth/drive.file</code>: Used solely when you explicitly attach a local file to a Google Calendar event. Slim Calendar creates/uses a dedicated <code>Slim Calendar Attachments</code> folder in your Google Drive, uploads only the file you selected directly from your device, attaches its Drive link to the event, and removes the temporary local copy. The app <strong>cannot read, list, or access</strong> any other files in your Google Drive.</li>
+                <li><code>https://www.googleapis.com/auth/calendar.acls</code>: Read and update access control rules only for the owned Google calendar (primary or secondary) you select inside Free/Busy Sharing.</li>
+                <li><code>https://www.googleapis.com/auth/drive.file</code>: Used solely when you explicitly attach a local file to a Google Calendar event. Slim Calendar creates/uses a dedicated <code>Slim Calendar Attachments</code> folder in your Google Drive, uploads only the file you selected directly from your device into that dedicated folder, attaches its Drive link to the event, and removes the temporary local copy only after the event write succeeds (if folder resolution or upload fails, the local file is kept intact and you are alerted; nothing is ever uploaded to your Drive root). The app <strong>cannot read, list, or access</strong> any other files in your Google Drive.</li>
               </ul>
             </li>
-            <li><strong>Busy Mirror & Free/Busy Sharing</strong>: When explicitly enabled by you, Busy Mirror writes private (<code>private</code>), opaque (<code>opaque</code>) time blocks (default title "Busy") from selected non-Google calendars without copying original titles, locations, or notes. Free/busy ACL rules only apply to recipients or public settings you explicitly confirm.</li>
+            <li><strong>Busy Mirror, Free/Busy Sharing & Google Meet Handoff</strong>: When explicitly enabled by you, Busy Mirror writes private (<code>private</code>), opaque (<code>opaque</code>) time blocks (default title "Busy") from selected non-Google calendars into the target Google calendar you choose (primary or any writable secondary calendar) without copying original titles, locations, or notes; switching target calendars cleans up previously mirrored blocks on the old target. Free/busy ACL rules apply only to the selected owned calendar for recipients you explicitly confirm (with optional Google email notification) or when you explicitly enable/revoke public access. Tapping a Google Meet button hands the official <code>meet.google.com</code> link off to iOS (or copies it to clipboard with a prompt if iOS cannot open it).</li>
             <li><strong>Google API Services User Data Policy (Limited Use)</strong>: Slim Calendar's use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements:
               <ul>
                 <li>Data accessed via Google APIs is used strictly to provide user-facing calendar, calendar-management, and event-attachment features inside Slim Calendar and its widgets;</li>
