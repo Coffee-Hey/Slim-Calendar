@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Slim Calendar Mac</title>
         <item>
-            <title>1.1.39.0</title>
-            <pubDate>Thu, 03 Dec 2026 10:30:47 +0800</pubDate>
+            <title>1.1.40.0</title>
+            <pubDate>Thu, 03 Dec 2026 13:57:18 +0800</pubDate>
             <link>https://slimcalendar.plus220.cn/</link>
-            <sparkle:version>39</sparkle:version>
-            <sparkle:shortVersionString>1.1.39.0</sparkle:shortVersionString>
+            <sparkle:version>40</sparkle:version>
+            <sparkle:shortVersionString>1.1.40.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://slimcalendar.plus220.cn/downloads/SlimCalendarMac-1.1.39.0-AppleSilicon.zip" length="2829341" type="application/octet-stream" sparkle:edSignature="WUKiFZUtYgfZ6k8DDTHOnsLujlwK6Q27N3S7ho9eM7Uf6BQvjpDFXzmCIXO90Snfqf6n81qq/YhWHR6TNShPAA=="></enclosure>
+            <enclosure url="https://slimcalendar.plus220.cn/downloads/SlimCalendarMac-1.1.40.0-AppleSilicon.zip" length="2836913" type="application/octet-stream" sparkle:edSignature="N0yHfeG8Ko24tjcLcvbX9EYEHnay1eJJRkDMqUZiEzHg6SSXe0D3sN9r2SzVJ/F5VweU1Yl3ytFVRHq9xWE7CQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: lE+WultcU0UYgXXgq3RgWwvlGc69M7usGcACaHmZtQaPtFiTpAQHmpAVC76I19/rmxD7LS6dFrkAvTsosg2+Cg==
+edSignature: ylJr5cSaG2nPonvW7HI/PcS7IPfSD7bavLHcg09Ba3j2amoqXjjnf8IKqr5VIn4rVyf0rKmehElb2CmKFdcuBQ==
 length: 1197
 -->
