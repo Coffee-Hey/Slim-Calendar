@@ -77,7 +77,8 @@ const english = {
  "当前实机验证：macOS 27": "Tested on a Mac running macOS 27",
  "安装与版本说明": "Installation and release notes",
  "解压 ZIP，将 Slim Calendar Mac 拖入「应用程序」。启动后点击菜单栏图标，按需授予日历与提醒事项权限。": "Unzip the download and drag Slim Calendar Mac into Applications. Launch it, click the menu bar icon, and allow Calendar and Reminders access as needed.",
- "版本：1.0（Build 20），2026 年 11 月 23 日。仅支持 Apple Silicon；Intel Mac 暂无此安装包。": "Version 1.0 (Build 20), November 23, 2026. This download supports Apple Silicon only. An Intel Mac package is not currently available.",
+ "版本 1.1.39.0（Build 39），2026 年 12 月 3 日。适用于 Apple Silicon。": "Version 1.1.39.0 (Build 39), December 3, 2026. For Apple Silicon.",
+ "安装后，可以在「设置 → 关于」开启自动更新或手动检查更新。": "After installing, open Settings → About to enable automatic updates or check for updates manually.",
  "使用中遇到问题，欢迎通过邮件联系。": "Need a hand? Get in touch by email.",
  "隐私政策": "Privacy Policy",
  "主导航": "Main navigation",
@@ -114,6 +115,51 @@ document.querySelectorAll('[aria-label],[alt]').forEach(element => {
   if (english[original]) attributes.push({element,name,original});
  });
 });
+const sparkleNamespace = 'http://www.andymatuschak.org/xml-namespaces/sparkle';
+let latestMacRelease;
+
+function readMacRelease(feed, origin) {
+ const candidates = [...feed.querySelectorAll('channel > item')].flatMap(item => {
+  const version = item.getElementsByTagNameNS(sparkleNamespace, 'shortVersionString')[0]?.textContent.trim();
+  const build = Number(item.getElementsByTagNameNS(sparkleNamespace, 'version')[0]?.textContent.trim());
+  const enclosure = item.querySelector('enclosure')?.getAttribute('url');
+  if (!version || !/^\d+([.]\d+)+$/.test(version) || !Number.isSafeInteger(build) || build < 1 || !enclosure) return [];
+  try {
+   const archive = new URL(enclosure, origin);
+   const expectedPath = `/downloads/SlimCalendarMac-${version}-AppleSilicon.zip`;
+   if (archive.origin !== origin || archive.pathname !== expectedPath || archive.search || archive.hash) return [];
+   return [{ version, build, archive: archive.href, date: item.querySelector('pubDate')?.textContent }];
+  } catch (_) {
+   return [];
+  }
+ });
+ return candidates.sort((a, b) => b.build - a.build)[0];
+}
+
+function renderMacRelease() {
+ if (!latestMacRelease) return;
+ const { version, build, archive, date } = latestMacRelease;
+ document.querySelectorAll('[data-mac-download]').forEach(link => { link.href = archive; });
+ const dateValue = date ? new Date(date) : null;
+ const locale = language === 'en' ? 'en-US' : 'zh-CN';
+ const dateText = dateValue && Number.isFinite(dateValue.getTime())
+  ? new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(dateValue)
+  : '';
+ document.querySelector('[data-mac-release]').textContent = language === 'en'
+  ? `Version ${version} (Build ${build})${dateText ? `, ${dateText}` : ''}. For Apple Silicon.`
+  : `版本 ${version}（Build ${build}）${dateText ? `，${dateText}` : ''}。适用于 Apple Silicon。`;
+}
+
+async function loadMacRelease() {
+ try {
+  const response = await fetch('appcast.xml');
+  if (!response.ok) return;
+  const feed = new DOMParser().parseFromString(await response.text(), 'application/xml');
+  latestMacRelease = readMacRelease(feed, location.origin);
+  renderMacRelease();
+ } catch (_) { /* The HTML retains the bundled download links if the feed is unavailable. */ }
+}
+
 function setLanguage(next) {
  language = next === 'en' ? 'en' : 'zh';
  document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
@@ -135,6 +181,7 @@ function setLanguage(next) {
  try { localStorage.setItem('slim-calendar-language',language); } catch (_) { /* Storage may be disabled. */ }
  const url = new URL(location.href); url.searchParams.set('lang',language);
  history.replaceState(null,'',url);
+ renderMacRelease();
 }
 const demo = document.querySelector('#demo-complete');
 demo.addEventListener('click', () => {
@@ -184,3 +231,5 @@ let savedLanguage;
 try { savedLanguage = localStorage.getItem('slim-calendar-language'); } catch (_) { /* Storage may be disabled. */ }
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
 setLanguage(['en','zh'].includes(requestedLanguage) ? requestedLanguage : (savedLanguage || 'zh'));
+
+loadMacRelease();
