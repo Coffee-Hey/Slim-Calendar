@@ -77,7 +77,7 @@ const english = {
  "当前实机验证：macOS 27": "Tested on a Mac running macOS 27",
  "安装与版本说明": "Installation and release notes",
  "解压 ZIP，将 Slim Calendar Mac 拖入「应用程序」。启动后点击菜单栏图标，按需授予日历与提醒事项权限。": "Unzip the download and drag Slim Calendar Mac into Applications. Launch it, click the menu bar icon, and allow Calendar and Reminders access as needed.",
- "版本 1.1.40.0（Build 40），2026 年 12 月 3 日。适用于 Apple Silicon。": "Version 1.1.40.0 (Build 40), December 3, 2026. For Apple Silicon.",
+ "版本 1.1.43.0（Build 43），2026 年 12 月 3 日。适用于 Apple Silicon。": "Version 1.1.43.0 (Build 43), December 3, 2026. For Apple Silicon.",
  "安装后，可以在「设置 → 关于」开启自动更新或手动检查更新。": "After installing, open Settings → About to enable automatic updates or check for updates manually.",
  "使用中遇到问题，欢迎通过邮件联系。": "Need a hand? Get in touch by email.",
  "隐私政策": "Privacy Policy",
